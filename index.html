@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Literature Review Bins</title>
+<style>
+:root{--bg:#eceff1;--panel:#f9fafb;--card:#fff;--ink:#1c2630;--mute:#66737f;--line:#d3dae0;--acc:#1f5f7a;--on:#fff;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#12171c;--panel:#1a2128;--card:#222b33;--ink:#e6ebef;--mute:#8d9aa5;--line:#2d3841;--acc:#6fb7d4;--on:#0f1417;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font:14px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column}
+.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+h1{font:600 19px Georgia,serif;margin:0 12px 0 0}
+.sp{flex:1}
+button{font:inherit;padding:6px 11px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--acc)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.on,.pri{background:var(--acc);border-color:var(--acc);color:var(--on)}
+#main{flex:1;min-height:0;display:flex}
+aside{width:230px;flex:none;overflow:auto;padding:12px;border-right:1px solid var(--line)}
+aside h3{margin:0 0 8px;font:600 13px system-ui;color:var(--mute)}
+.note{color:var(--mute);font-size:12.5px;margin:14px 0 0}
+.src{position:relative;padding:7px 32px 7px 9px;margin-bottom:6px;background:var(--panel);border:1px solid var(--line);border-radius:6px;cursor:pointer}
+.src small{display:block;color:var(--mute)}
+.plus{position:absolute;right:5px;top:7px;padding:0 7px;line-height:20px}
+.cols{flex:1;display:flex;gap:12px;padding:12px;overflow-x:auto}
+.col{width:270px;flex:none;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.col header{padding:9px 11px;display:flex;justify-content:space-between;align-items:baseline;border-top:4px solid var(--c,var(--line));border-radius:7px 7px 0 0}
+.col h2{margin:0;font:600 15px Georgia,serif}
+.col h2[data-th]{cursor:pointer}
+.col small{color:var(--mute)}
+.cards{flex:1;overflow:auto;padding:8px;display:flex;flex-direction:column;gap:8px;min-height:120px}
+.cards>em{color:var(--mute);text-align:center;margin-top:20px}
+.card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c,var(--line));border-radius:4px;padding:9px 10px;cursor:grab}
+.card p{margin:0 0 6px;font:13.5px/1.5 Georgia,serif;white-space:pre-wrap}
+.meta{font-size:12px;color:var(--mute)}
+.meta b{color:var(--ink);font-weight:600;margin-right:6px}
+.dots{float:right}
+.dots i,.chk i{display:inline-block;width:9px;height:9px;border-radius:50%}
+.dots i{margin-left:3px}
+.over{outline:2px dashed var(--acc);outline-offset:-4px}
+.newcol{width:190px;flex:none;border:2px dashed var(--line);border-radius:8px;background:none;color:var(--mute)}
+.mapw{flex:1;overflow:auto;padding:12px}
+svg{width:100%;height:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;display:block}
+svg text{font:11px system-ui,sans-serif;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--panel);stroke-width:3px;pointer-events:none}
+svg{touch-action:none}svg [data-i]{cursor:grab;transition:opacity .15s}svg .hl{font-weight:600;font-size:13px}
+.mctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:8px}
+.rm{position:absolute;right:5px;bottom:7px;padding:0 7px;line-height:20px;color:#c0392b}
+.panel{margin-top:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.panel h3{grid-column:1/-1;margin:0;font:600 16px Georgia,serif}
+.empty{margin:auto;max-width:340px;text-align:center;color:var(--mute);line-height:1.6}
+.empty button{margin-top:10px}
+dialog{border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);padding:18px;width:min(460px,92vw)}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+dialog h3{margin:0 0 6px;font:600 17px Georgia,serif}
+.f{display:block;margin:10px 0;font-size:12.5px;color:var(--mute)}
+.f input:not([type=checkbox]),.f textarea,.f select{display:block;width:100%;margin-top:3px;padding:7px 8px;font:14px system-ui,sans-serif;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+.chk{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:5px}
+.chk label{display:flex;align-items:center;gap:5px;color:var(--ink);font-size:13px}
+.btns{display:flex;gap:8px;margin-top:16px}
+.btns span{flex:1}.cx{order:1}.again{order:2}.btns .pri{order:3}.del{color:#c0392b}
+.zl{display:block;max-height:260px;overflow:auto;margin-top:6px}.zl label{display:flex;gap:7px;padding:4px 0;color:var(--ink);font-size:13px}.zl small{display:block;color:var(--mute)}
+.zt{display:flex;gap:6px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>Literature Review Bins</h1>
+  <span class="tabs"><button data-a="bins">Bins</button> <button data-a="map">Map</button></span>
+  <span class="sp"></span>
+  <button data-a="th">+ Theme</button>
+  <button data-a="src">+ Source</button>
+  <button data-a="ex" class="pri">+ Excerpt</button>
+  <button data-a="zot" title="Import sources and highlights from Zotero">Zotero</button>
+  <button data-a="bak" title="Download all your data as a file">Backup</button>
+  <button data-a="res" title="Load a backup file">Restore</button>
+  <input type="file" id="file" accept=".json" hidden>
+</div>
+<div id="main"></div>
+<dialog id="dlg"></dialog>
+
+<script>
+const $=s=>document.querySelector(s),K='litreview-v1',uid=()=>Math.random().toString(36).slice(2,9),
+COL=['#d1495b','#e0a030','#00798c','#30638e','#66a182','#7b6d8d','#c77b4a','#4a7c59'],
+esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const EX={themes:[{id:'t1',name:'Theme one',color:COL[0]},{id:'t2',name:'Theme two',color:COL[2]}],
+sources:[{id:'s1',title:'Example article',author:'Author A',year:'2020'},{id:'s2',title:'Example book',author:'Author B',year:'2015'}],
+excerpts:[{id:'e1',sourceId:'s1',text:'An example excerpt. Drag me into a theme!',page:'p. 12',themeIds:[]},
+{id:'e2',sourceId:'s1',text:'This one sits in two themes at once.',page:'',themeIds:['t1','t2']},
+{id:'e3',sourceId:'s2',text:'Edit or delete these examples any time.',page:'p. 3',themeIds:['t2']}]};
+let S=(()=>{try{const d=JSON.parse(localStorage.getItem(K));if(d&&d.themes)return d}catch(e){}return{themes:[],sources:[],excerpts:[]}})(),
+view='bins',sel='',lastSrc='',cache={sig:''},drag=null;
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}render()},
+src=id=>S.sources.find(s=>s.id==id),th=id=>S.themes.find(t=>t.id==id),
+cite=s=>s?([s.author,s.year].filter(Boolean).join(' ')||s.title):'?';
+
+/* ---------- generic dialog ---------- */
+function ask(title,fields,v,ok,onSave,onDel,again){
+  const d=$('#dlg');
+  d.innerHTML=`<form method="dialog"><h3>${title}</h3>${fields.map(f=>{const x=v[f.k]??'';let c;
+    if(f.t=='raw')c=f.h;
+    else if(f.t=='area')c=`<textarea name="${f.k}" rows="5"${f.req?' required':''}>${esc(x)}</textarea>`;
+    else if(f.t=='sel')c=`<select name="${f.k}">${f.o.map(([a,b])=>`<option value="${a}"${a==x?' selected':''}>${esc(b)}</option>`).join('')}</select>`;
+    else if(f.t=='chk')c=`<div class="chk">${f.o.map(([a,b,k])=>`<label><input type="checkbox" name="${f.k}" value="${a}"${x.includes?.(a)?' checked':''}><i style="background:${k}"></i>${esc(b)}</label>`).join('')||'<em>Create a theme first (+ Theme)</em>'}</div>`;
+    else c=`<input name="${f.k}" value="${esc(x)}"${f.req?' required':''}>`;
+    return f.t=='chk'||f.t=='raw'?`<div class="f">${f.l}${c}</div>`:`<label class="f">${f.l}${c}</label>`}).join('')}
+    <div class="btns">${onDel?`<button type="button" class="del">${onDel.l||'Delete'}</button>`:''}<span></span><button type="button" class="cx">Cancel</button><button value="ok" class="pri">${ok}</button>${again?'<button value="again" class="again">Save &amp; add another</button>':''}</div></form>`;
+  const f=d.querySelector('form');
+  f.onsubmit=e=>{const fd=new FormData(f),o={};fields.forEach(k=>o[k.k]=k.t=='chk'||k.t=='raw'?fd.getAll(k.k):fd.get(k.k));onSave(o,e.submitter?.value)};
+  d.querySelector('.cx').onclick=()=>d.close();
+  const db=d.querySelector('.del');
+  if(db)db.onclick=()=>{if(db.dataset.s||onDel.now){onDel();d.close()}else{db.dataset.s=1;db.textContent='Click again to confirm'}};
+  d.showModal();
+}
+function editTh(t){const n=!t;t=t||{id:uid(),name:'',color:COL[S.themes.length%COL.length]};
+  ask(n?'New theme':'Edit theme',[{k:'name',l:'Theme name',req:1}],t,'Save',o=>{t.name=o.name.trim();if(n)S.themes.push(t);save()},
+  n?0:()=>{S.themes=S.themes.filter(x=>x!==t);S.excerpts.forEach(e=>e.themeIds=e.themeIds.filter(i=>i!=t.id));save()})}
+function editSrc(s,after){const n=!s;s=s||{id:uid()};
+  ask(n?'New source':'Edit source (deleting also removes its excerpts)',[{k:'title',l:'Title of the article or book',req:1},{k:'author',l:'Author(s)'},{k:'year',l:'Year'}],s,'Save',
+  o=>{Object.assign(s,{title:o.title.trim(),author:o.author.trim(),year:o.year.trim()});if(n)S.sources.push(s);lastSrc=s.id;save();after&&setTimeout(after,0)},
+  n?0:()=>{S.sources=S.sources.filter(x=>x!==s);S.excerpts=S.excerpts.filter(e=>e.sourceId!=s.id);save()})}
+function editEx(e,sid){const n=!e;e=e||{id:uid(),sourceId:sid||lastSrc||S.sources[0].id,themeIds:[]};
+  if(!src(e.sourceId))e.sourceId=S.sources[0].id;
+  ask(n?'New excerpt':'Edit excerpt',[
+    {k:'sourceId',l:'Source',t:'sel',o:S.sources.map(s=>[s.id,s.title+(s.author?' ('+cite(s)+')':'')])},
+    {k:'text',l:'The bit you use (quote or your own note)',t:'area',req:1},
+    {k:'page',l:'Page or location (optional)'},
+    {k:'themeIds',l:'Themes (leave empty to sort later)',t:'chk',o:S.themes.map(t=>[t.id,t.name,t.color])}],e,'Save',
+    (o,b)=>{Object.assign(e,o,{text:o.text.trim()});lastSrc=e.sourceId;if(n)S.excerpts.push(e);save();if(b=='again')setTimeout(()=>editEx(0,e.sourceId),0)},
+    n?0:()=>{S.excerpts=S.excerpts.filter(x=>x!==e);save()},n)}
+
+function delSrc(s){const n=S.excerpts.filter(e=>e.sourceId==s.id).length;
+  ask(`Delete “${esc(s.title)}”${n?` and its ${n} excerpt${n>1?'s':''}`:''}?`,[],{},'Delete',()=>{S.sources=S.sources.filter(x=>x!==s);S.excerpts=S.excerpts.filter(e=>e.sourceId!=s.id);save()})}
+
+/* ---------- bins view ---------- */
+function card(e,from){const s=src(e.sourceId);
+  const dots=e.themeIds.filter(t=>t!=from).map(t=>th(t)?`<i title="${esc(th(t).name)}" style="background:${th(t).color}"></i>`:'').join('');
+  return `<div class="card" ${from!==null?'draggable="true"':''} data-id="${e.id}" data-from="${from??''}" style="--c:${from?th(from)?.color:'var(--line)'}"><p>${esc(e.text)}</p><div class="meta"><b>${esc(cite(s))}</b>${e.page?`<span>${esc(e.page)}</span>`:''}<span class="dots">${dots}</span></div></div>`}
+function col(id,name,color,list){
+  return `<section class="col" data-col="${id}" style="${color?`--c:${color}`:''}"><header><h2${id?` data-th="${id}" title="Rename or delete"`:''}>${esc(name)}</h2><small>${list.length}</small></header><div class="cards">${list.map(e=>card(e,id)).join('')||'<em>Drop excerpts here</em>'}</div></section>`}
+function bins(){
+  const side=`<aside><h3>Sources</h3>${S.sources.map(s=>`<div class="src" data-s="${s.id}"><b>${esc(s.title)}</b><small>${esc(cite(s))}</small><small>${S.excerpts.filter(e=>e.sourceId==s.id).length} excerpts</small><button class="plus" data-add="${s.id}" title="Add an excerpt from this source">+</button><button class="rm" data-rm="${s.id}" title="Delete this source and its excerpts">×</button></div>`).join('')||'<p class="note">No sources yet.</p>'}
+    <p class="note">Drag cards between bins. Hold Shift while dropping to copy a card into a second theme. Click a card to edit it.</p></aside>`;
+  if(!S.themes.length&&!S.sources.length&&!S.excerpts.length)
+    return side+`<div class="empty">Add a source, add the excerpts you use from it, then drag them into themes.<br><button data-a="demo">Load an example</button></div>`;
+  return side+`<div class="cols">${col('','Unsorted','',S.excerpts.filter(e=>!e.themeIds.length))}${S.themes.map(t=>col(t.id,t.name,t.color,S.excerpts.filter(e=>e.themeIds.includes(t.id)))).join('')}<button class="newcol" data-a="th">+ New theme</button></div>`}
+function move(id,from,to,copy){const e=S.excerpts.find(x=>x.id==id);if(!e||from==to)return;
+  if(to){if(!e.themeIds.includes(to))e.themeIds.push(to);if(from&&!copy)e.themeIds=e.themeIds.filter(t=>t!=from)}
+  else e.themeIds=e.themeIds.filter(t=>t!=from);
+  save()}
+
+/* ---------- map view: live, draggable, mirrors the bins ---------- */
+const mo={src:1},RM=matchMedia('(prefers-reduced-motion: reduce)').matches,MW=900,MH=600;
+let G={pos:{},raf:0,on:0,alpha:0,nodes:[],links:[],el:null};
+function map(){
+  if(!S.themes.length&&!S.excerpts.length)return '<div class="empty">Add themes and excerpts first. The map then mirrors your bins: each theme is a hub with its excerpts clustered around it.</div>';
+  const N=[],L=[],m={},add=n=>(m[n.id]=n,N.push(n),n);
+  S.themes.forEach(t=>add({id:'t'+t.id,k:'h',l:t.name,c:t.color,r:16}));
+  if(S.excerpts.some(e=>!e.themeIds.some(th)))add({id:'t0',k:'h',l:'Unsorted',c:'#8a96a0',r:16});
+  S.excerpts.forEach(e=>{const ts=e.themeIds.filter(t=>th(t));
+    add({id:'e'+e.id,k:'e',l:e.text,c:ts.length?th(ts[0]).color:'#8a96a0',r:5.5});
+    (ts.length?ts.map(t=>'t'+t):['t0']).forEach(h=>L.push({a:'e'+e.id,b:h,d:46,s:.08}))});
+  if(mo.src)S.sources.forEach(s=>{add({id:'s'+s.id,k:'s',l:cite(s),c:'var(--mute)',r:6.5});
+    S.excerpts.filter(e=>e.sourceId==s.id).forEach(e=>L.push({a:'s'+s.id,b:'e'+e.id,d:70,s:.01}))});
+  L.forEach(l=>{l.p=m[l.a];l.q=m[l.b]});
+  const cnt={},hubs=N.filter(n=>n.k=='h');
+  L.forEach(l=>{if(l.q.k=='h')cnt[l.b]=(cnt[l.b]||0)+1});
+  hubs.forEach(n=>n.r=15+2*Math.sqrt(cnt[n.id]||0));
+  N.forEach(n=>{let p=G.pos[n.id];
+    if(!p){const r=n.k=='h'?null:L.find(l=>l.p==n)?.q,a=hubs.indexOf(n)/hubs.length*6.283,j=()=>(Math.random()-.5)*60;
+      p=n.k=='h'?[MW/2+Math.cos(a)*190,MH/2+Math.sin(a)*190]:[(r?r.x:MW/2)+j(),(r?r.y:MH/2)+j()]}
+    n.x=p[0];n.y=p[1];n.vx=n.vy=0});
+  G.alpha=Object.keys(G.pos).length?.5:1;G.nodes=N;G.links=L;
+  const lab=x=>x.length>26?x.slice(0,25)+'…':x;
+  return `<div class="mapw"><div class="mctl"><label><input type="checkbox" id="msrc"${mo.src?' checked':''}> Show sources</label><button id="mre">Re-arrange</button></div><svg id="mg" viewBox="0 0 ${MW} ${MH}">${L.map(l=>`<line style="stroke:${l.q.k=='h'?l.q.c:'var(--mute)'}" opacity="${l.q.k=='h'?.5:.25}"/>`).join('')}${N.map((n,i)=>`<g data-i="${i}"><circle r="${n.r}" style="fill:${n.c};stroke:var(--panel);stroke-width:1.5"/>${n.k=='e'?`<title>${esc(n.l.slice(0,200))}</title>`:`<text y="${n.r+13}"${n.k=='h'?' class="hl"':''}>${esc(lab(n.l))}</text>`}</g>`).join('')}</svg><div id="mp"></div></div>`}
+function step(){const N=G.nodes,a=G.alpha;
+  for(let i=0;i<N.length;i++){const p=N[i];
+    for(let j=i+1;j<N.length;j++){const q=N[j],dx=p.x-q.x,dy=p.y-q.y,d2=dx*dx+dy*dy||1,hh=p.k=='h'&&q.k=='h',hx=p.k=='h'||q.k=='h',
+      R=hh?120000:hx?1500:500,lim=hh?200000:hx?14000:5000;
+      if(d2>lim)continue;const f=R/d2*a/Math.sqrt(d2);p.vx+=dx*f;p.vy+=dy*f;q.vx-=dx*f;q.vy-=dy*f}
+    const g=(p.k=='h'?.01:.003)*a;p.vx+=(MW/2-p.x)*g;p.vy+=(MH/2-p.y)*g}
+  G.links.forEach(l=>{const p=l.p,q=l.q,dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy)||1,f=(d-l.d)/d*l.s*a;p.vx+=dx*f;p.vy+=dy*f;q.vx-=dx*f;q.vy-=dy*f});
+  N.forEach(n=>{if(n.f)return;n.vx*=.6;n.vy*=.6;n.x=Math.max(30,Math.min(MW-30,n.x+n.vx));n.y=Math.max(30,Math.min(MH-40,n.y+n.vy))})}
+function paint(){if(!G.el?.isConnected)return;
+  G.nodes.forEach(n=>{G.pos[n.id]=[n.x,n.y];n.g.setAttribute('transform',`translate(${n.x.toFixed(1)} ${n.y.toFixed(1)})`)});
+  G.links.forEach(l=>{const e=l.el;e.setAttribute('x1',l.p.x.toFixed(1));e.setAttribute('y1',l.p.y.toFixed(1));e.setAttribute('x2',l.q.x.toFixed(1));e.setAttribute('y2',l.q.y.toFixed(1))})}
+function run(){cancelAnimationFrame(G.raf);
+  if(RM){for(let i=0;i<300;i++){step();G.alpha*=.985}paint();return}
+  G.on=1;const f=()=>{if(!G.el?.isConnected){G.on=0;return}step();paint();G.alpha*=.985;if(G.alpha>.02)G.raf=requestAnimationFrame(f);else G.on=0};f()}
+function panel(){
+  if(!sel)return '<p class="note">Drag nodes to rearrange. Click a theme, source or dot to focus it. Dots are excerpts, coloured by theme, so the map mirrors your bins.</p>';
+  const k=sel[0],id=sel.slice(1);let h,list;
+  if(k=='e'){list=S.excerpts.filter(e=>e.id==id);h='Excerpt'}
+  else if(k=='s'){list=S.excerpts.filter(e=>e.sourceId==id);h=src(id)?.title}
+  else{list=S.excerpts.filter(e=>id=='0'?!e.themeIds.length:e.themeIds.includes(id));h=id=='0'?'Unsorted':th(id)?.name}
+  return `<div class="panel"><h3>${esc(h)}</h3>${list.map(e=>card(e,null)).join('')||'<em class="note">No excerpts yet</em>'}</div>`}
+function spot(){const nb=new Set([sel]);
+  if(sel)G.links.forEach(l=>{if(l.p.id==sel||l.q.id==sel)nb.add(l.p.id).add(l.q.id)});
+  G.nodes.forEach(n=>n.g.style.opacity=!sel||nb.has(n.id)?'':.12);
+  G.links.forEach(l=>l.el.style.opacity=!sel||l.p.id==sel||l.q.id==sel?'':.04);
+  $('#mp').innerHTML=panel()}
+function mapInit(){const svg=G.el=$('#mg');if(!svg)return;
+  if(sel&&!G.nodes.some(n=>n.id==sel))sel='';
+  G.nodes.forEach((n,i)=>n.g=svg.querySelector(`[data-i="${i}"]`));
+  svg.querySelectorAll('line').forEach((x,i)=>G.links[i].el=x);
+  $('#msrc').onchange=e=>{mo.src=e.target.checked?1:0;render()};
+  $('#mre').onclick=()=>{G.pos={};render()};
+  const pt=e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())};let d=null;
+  svg.onpointerdown=e=>{const g=e.target.closest('[data-i]');if(!g){sel='';spot();return}
+    d={n:G.nodes[+g.dataset.i],x:e.clientX,y:e.clientY,m:0};d.n.f=1;svg.setPointerCapture(e.pointerId)};
+  svg.onpointermove=e=>{if(!d)return;if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>4)d.m=1;
+    if(d.m){const p=pt(e);d.n.x=p.x;d.n.y=p.y;d.n.vx=d.n.vy=0;G.alpha=Math.max(G.alpha,.4);RM?paint():G.on||run()}};
+  svg.onpointerup=svg.onpointercancel=()=>{if(!d)return;if(!d.m){sel=sel==d.n.id?'':d.n.id;spot()}d.n.f=0;d=null};
+  paint();spot();run()}
+
+/* ---------- Zotero import (read-only, via the Zotero web API) ---------- */
+const ZK='litreview-zotero',
+zauthor=c=>{c=c||[];const a=c.filter(x=>x.creatorType=='author'),l=(a.length?a:c).map(x=>x.lastName||x.name||'').filter(Boolean);return l.length>2?l[0]+' et al.':l.join(' & ')},
+strip=h=>new DOMParser().parseFromString(String(h||'').replace(/<\/(p|div|li|h\d)>|<br\s*\/?>/gi,'\n'),'text/html').body.textContent.replace(/\n{3,}/g,'\n\n').trim();
+async function zget(p,z){let out=[],start=0;
+  for(;;){const r=await fetch(`https://api.zotero.org/users/${z.id}/${p}${p.includes('?')?'&':'?'}limit=100&start=${start}&key=${encodeURIComponent(z.key)}`);
+    if(!r.ok)throw new Error(r.status);
+    const a=await r.json();out.push(...a);if(a.length<100)return out;start+=100}}
+const zrec=a=>{const x=a.data;
+  if(x.itemType=='note'){const t=strip(x.note);return t?{zkey:a.key,text:t.length>1200?t.slice(0,1200)+'…':t,page:''}:null}
+  const t=[x.annotationText,x.annotationComment&&(x.annotationText?'Note: ':'')+x.annotationComment].filter(Boolean).join('\n');
+  return t?{zkey:a.key,text:t,page:x.annotationPageLabel?'p. '+x.annotationPageLabel:''}:null};
+async function zex(k,z){const out=[],add=a=>{const r=zrec(a);if(r)out.push(r)};
+  for(const c of await zget(`items/${k}/children`,z)){
+    if(c.data.itemType=='note')add(c);
+    else if(c.data.itemType=='attachment'&&c.data.linkMode!='linked_url')(await zget(`items/${c.key}/children`,z)).forEach(add)}
+  return out}
+async function zotero(){
+  let z;try{z=JSON.parse(localStorage.getItem(ZK))}catch(e){}
+  if(!z?.id)return ask('Connect Zotero',[{k:'h',t:'raw',l:'',h:'Find both at zotero.org/settings/keys. Create a key with read access to your library (no write access needed). They are stored only in this browser, never in your backup file.'},
+    {k:'id',l:'Zotero user ID (a number)',req:1},{k:'key',l:'API key',req:1}],{},'Connect',
+    o=>{try{localStorage.setItem(ZK,JSON.stringify({id:o.id.trim(),key:o.key.trim()}))}catch(e){}setTimeout(zotero,0)});
+  ask('Loading your Zotero library…',[],{},'Close',()=>{});
+  try{
+    const top=await zget('items/top?itemType=-attachment',z);
+    const items=top.filter(i=>i.data.title&&!['note','annotation','attachment'].includes(i.data.itemType)).map(i=>{const d=i.data;
+      return{key:i.key,title:d.title,author:zauthor(d.creators),year:(d.date||'').match(/\d{4}/)?.[0]||'',pub:d.publicationTitle||d.bookTitle||d.websiteTitle||'',
+        q:[d.title,(d.creators||[]).map(c=>(c.firstName||'')+' '+(c.lastName||c.name||'')).join(' '),d.date,d.publicationTitle,d.bookTitle,(d.tags||[]).map(t=>t.tag).join(' ')].join(' ').toLowerCase()}})
+      .sort((a,b)=>a.title.localeCompare(b.title));
+    const byKey=Object.fromEntries(items.map(i=>[i.key,i])),picked=new Map();let anns=null,annBy={},busy=0;
+    const rows=items.map(i=>`<label data-q="${esc(i.q)}"><input type="checkbox" name="pick" value="${i.key}"><span>${esc(i.title)}<small>${esc([cite(i),i.pub].filter(x=>x&&x!=i.title).join(', '))}${S.sources.some(s=>s.zkey==i.key)?' (already in your bins)':''}</small></span></label>`).join('');
+    const fk=()=>{try{localStorage.removeItem(ZK)}catch(e){}};fk.l='Forget key';
+    $('#dlg').close();
+    ask(`Choose from Zotero (${items.length} sources in your library)`,[{k:'pick',t:'raw',l:'',h:`<div class="zt"><button type="button" id="zm1" class="on">Sources</button><button type="button" id="zm2">Highlights and notes</button></div><div id="zp1"><input id="zf" type="search" placeholder="Search your whole library: title, author, year, tag" onkeydown="if(event.key=='Enter')event.preventDefault()"><small id="zc"></small><label style="display:block;margin-top:4px"><input type="checkbox" id="zall"> Select all shown</label><div class="zl">${rows}</div><label style="display:block;margin-top:8px"><input type="checkbox" id="zx" checked> Also import all highlights and notes of the sources ticked here</label></div><div id="zp2" style="display:none"><input id="zq" type="search" placeholder="Search the text of your highlights and notes" onkeydown="if(event.key=='Enter')event.preventDefault()"><small id="zs"></small> <small id="zk"></small><div class="zl" id="za"></div></div>`}],{},'Import selected',
+      o=>{const wx=$('#zx').checked,ids=[...new Set([...o.pick,...[...picked.values()].map(a=>a.ik)])];
+        setTimeout(async()=>{let ns=0,ne=0,old=0,fail=0;
+          ask('Importing…',[],{},'Close',()=>{});
+          for(const [i,k] of ids.entries()){const it=byKey[k];
+            const h=$('#dlg h3');if(h)h.textContent=`Importing ${i+1} of ${ids.length}…`;
+            let s=S.sources.find(x=>x.zkey==k);
+            if(s)Object.assign(s,{title:it.title,author:it.author,year:it.year});else{s={id:uid(),zkey:k,title:it.title,author:it.author,year:it.year};S.sources.push(s);ns++}
+            const add=x=>{if(S.excerpts.some(e=>e.zkey==x.zkey))old++;else{S.excerpts.push({id:uid(),zkey:x.zkey,sourceId:s.id,text:x.text,page:x.page,themeIds:[]});ne++}};
+            picked.forEach(a=>{if(a.ik==k)add(a)});
+            if(wx&&o.pick.includes(k))try{(await zex(k,z)).forEach(add)}catch(e){fail++}}
+          $('#dlg').close();save();
+          ask(`Imported ${ns} new sources and ${ne} new excerpts`+(old?` (${old} already in your bins)`:'')+(fail?`. Highlights could not be loaded for ${fail} sources`:'')+'.'+(ne?' New excerpts are in Unsorted.':''),[],{},'OK',()=>{})},0)},fk);
+    const f=()=>{const w=$('#zf').value.toLowerCase().split(/\s+/).filter(Boolean);let n=0;
+      document.querySelectorAll('#zp1 [data-q]').forEach(l=>{const ok=w.every(x=>l.dataset.q.includes(x));l.style.display=ok?'':'none';n+=ok});$('#zc').textContent=n+' shown'};
+    $('#zf').oninput=f;
+    $('#zall').onchange=e=>document.querySelectorAll('#zp1 [data-q]').forEach(l=>{if(l.style.display!='none')l.querySelector('input').checked=e.target.checked});
+    f();
+    const find=()=>{if(!anns)return;const w=$('#zq').value.toLowerCase().split(/\s+/).filter(Boolean),hits=w.length?anns.filter(a=>w.every(x=>a.q.includes(x))):[];
+      $('#zs').textContent=w.length?`${hits.length} found${hits.length>100?' (showing 100, narrow your search)':''}.`:`${anns.length} highlights and notes loaded. Type to search.`;
+      $('#za').innerHTML=hits.slice(0,100).map(a=>`<label><input type="checkbox" data-k="${a.zkey}"${picked.has(a.zkey)?' checked':''}><span>${esc(a.text.length>240?a.text.slice(0,240)+'…':a.text)}<small>${esc([cite(byKey[a.ik]),a.page].filter(Boolean).join(', '))}, ${esc(byKey[a.ik].title)}</small></span></label>`).join('')};
+    const loadAnn=async()=>{if(anns||busy)return;busy=1;$('#zs').textContent='Loading highlights and notes from your library…';
+      try{const[att,nt,an]=await Promise.all([zget('items?itemType=attachment',z),zget('items?itemType=note',z),zget('items?itemType=annotation',z)]),par={};
+        att.forEach(a=>par[a.key]=a.data.parentItem);anns=[];
+        an.concat(nt).forEach(a=>{const r=zrec(a),ik=par[a.data.parentItem]||a.data.parentItem;if(r&&byKey[ik])anns.push({...r,ik,q:(r.text+' '+byKey[ik].title+' '+byKey[ik].author).toLowerCase()})});
+        annBy=Object.fromEntries(anns.map(a=>[a.zkey,a]));find()}
+      catch(e){$('#zs').textContent=`Could not load them (${e.message}).`}
+      busy=0};
+    const mode=m=>{$('#zp1').style.display=m==1?'':'none';$('#zp2').style.display=m==2?'':'none';$('#zm1').classList.toggle('on',m==1);$('#zm2').classList.toggle('on',m==2);if(m==2){loadAnn();$('#zq').focus()}};
+    $('#zm1').onclick=()=>mode(1);$('#zm2').onclick=()=>mode(2);
+    $('#zq').oninput=find;
+    $('#za').onchange=e=>{const c=e.target,k=c.dataset.k;c.checked?picked.set(k,annBy[k]):picked.delete(k);$('#zk').textContent=picked.size+' selected'};
+  }catch(e){
+    $('#dlg').close();
+    const bad=['401','403','404'].includes(e.message),del=()=>{try{localStorage.removeItem(ZK)}catch(x){}setTimeout(zotero,0)};
+    del.l='Change ID/key';del.now=1;
+    ask(bad?'Zotero refused the user ID or key.':`Could not reach Zotero (${esc(e.message)}). The user ID must be the number shown at zotero.org/settings/keys, not your username.`,[],{},'OK',()=>{},del);
+  }
+}
+
+/* ---------- backup / restore ---------- */
+function backup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='lit-review-backup.json';a.click()}
+$('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;
+  f.text().then(t=>{let d;try{d=JSON.parse(t)}catch(x){}
+    if(d&&[d.themes,d.sources,d.excerpts].every(Array.isArray))ask('Replace everything with this backup?',[],{},'Replace',()=>{S=d;save()});
+    else ask('That file is not a valid backup',[],{},'OK',()=>{})});
+  e.target.value=''};
+
+/* ---------- events ---------- */
+function render(){
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.a==view));
+  cancelAnimationFrame(G.raf);G.on=0;
+  $('#main').innerHTML=view=='map'?map():bins();if(view=='map')mapInit()}
+document.addEventListener('click',e=>{const t=e.target,a=t.closest('[data-a]')?.dataset.a;
+  if(a=='bins'||a=='map'){view=a;sel='';render()}
+  else if(a=='th')editTh();
+  else if(a=='src')editSrc();
+  else if(a=='ex')S.sources.length?editEx():editSrc(0,()=>editEx());
+  else if(a=='zot')zotero();
+  else if(a=='bak')backup();
+  else if(a=='res')$('#file').click();
+  else if(a=='demo'){S=structuredClone(EX);save()}
+  else if(t.closest('.plus'))editEx(0,t.closest('.plus').dataset.add);
+  else if(t.closest('.rm'))delSrc(src(t.closest('.rm').dataset.rm));
+  else if(t.closest('.src'))editSrc(src(t.closest('.src').dataset.s));
+  else if(t.closest('h2[data-th]'))editTh(th(t.closest('h2').dataset.th));
+  else if(t.closest('.card'))editEx(S.excerpts.find(x=>x.id==t.closest('.card').dataset.id));
+});
+const clr=()=>document.querySelectorAll('.over').forEach(x=>x.classList.remove('over'));
+document.addEventListener('dragstart',e=>{const c=e.target.closest?.('.card[draggable="true"]');
+  if(c){drag={id:c.dataset.id,from:c.dataset.from};e.dataTransfer.setData('text/plain',drag.id);e.dataTransfer.effectAllowed='copyMove'}});
+document.addEventListener('dragover',e=>{const c=e.target.closest?.('.col');
+  if(c&&drag){e.preventDefault();document.querySelectorAll('.over').forEach(x=>x!=c&&x.classList.remove('over'));c.classList.add('over')}});
+document.addEventListener('drop',e=>{const c=e.target.closest?.('.col');
+  if(c&&drag){e.preventDefault();const d=drag;drag=null;clr();move(d.id,d.from,c.dataset.col,e.shiftKey||e.altKey)}});
+document.addEventListener('dragend',()=>{drag=null;clr()});
+render();
+</script>
+</body>
+</html>
